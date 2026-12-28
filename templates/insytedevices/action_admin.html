@@ -9,20 +9,20 @@
 <fieldset>
 <div class="form-group">
  <label class="control-label"[#if ERR_API_URL#] style="color:red;font-weight:bold"[#endif#]>
- Gateway Address:
+ <#LANG_INSYTEDEVICES_GATEWAY_ADDRESS#>:
  (*)
  </label>
  <div class="controls"><input type="text" name="api_url" value="[#API_URL#]" class="input"></div>
 </div>
     <div class="form-group">
         <label class="control-label"[#if ERR_API_URL#] style="color:red;font-weight:bold"[#endif#]>
-            Gateway Port:
+            <#LANG_INSYTEDEVICES_GATEWAY_PORT#>:
             (*)
         </label>
         <div class="controls"><input type="text" name="api_port" value="[#API_PORT#]" class="input"></div>
     </div>
 <div class="form-actions">
-<button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_UPDATE#></button>
+<button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_UPDATE#></button>
 <input type="hidden" name="view_mode" value="update_settings">
 <input type="hidden" name="mode" value="update">
 </div>
@@ -40,7 +40,7 @@
  <!-- table insytedevices edit -->
  [#if VIEW_MODE="edit_insytedevices"#]
    [#if ID!=""#]
-   [#if TITLE!=""#]<h4>[#TITLE#] (Addr: [#ADDRESS#])</h4>[#endif TITLE#]
+   [#if TITLE!=""#]<h4>[#TITLE#] (<#LANG_INSYTEDEVICES_ADDR#>: [#ADDRESS#])</h4>[#endif TITLE#]
 <ul class="nav nav-tabs">
   <li[#if TAB=""#] class="active"[#endif#]>
    <a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab="><#LANG_GENERAL#></a>

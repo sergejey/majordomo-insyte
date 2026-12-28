@@ -15,7 +15,7 @@ $insytedevices_module->getConfig();
 $tmp = SQLSelectOne("SELECT ID FROM insytedevices LIMIT 1");
 if (!$tmp['ID'])
    exit; // no devices added -- no need to run this cycle
-echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
+echo date("H:i:s") . ' ' . sprintf($insytedevices_module->t('INSYTEDEVICES_LOG_RUNNING', 'running %s'), basename(__FILE__)) . PHP_EOL;
 $latest_check=0;
 $checkEvery=1; // poll every 5 seconds
 while (1)
@@ -33,4 +33,4 @@ while (1)
    }
    sleep(1);
 }
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($insytedevices_module->t('INSYTEDEVICES_LOG_UNEXPECTED_CLOSE', 'Unexpected close of cycle: %s'), basename(__FILE__)));

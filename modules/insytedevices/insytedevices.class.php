@@ -8,6 +8,31 @@
  */
 //
 //
+if (!function_exists('insytedevices_text')) {
+    function insytedevices_text($key, $default = '')
+    {
+        static $loaded = false;
+        $requestedKey = $key;
+        if (!$loaded) {
+            $loaded = true;
+            if (defined('ROOT')) {
+                $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+                if ($lang == 'ua') {
+                    $lang = 'uk';
+                }
+                $prefix = ROOT . 'languages/insytedevices_';
+                if ($lang != '' && file_exists($prefix . $lang . '.php')) {
+                    include_once($prefix . $lang . '.php');
+                }
+                if (file_exists($prefix . 'default.php')) {
+                    include_once($prefix . 'default.php');
+                }
+            }
+        }
+        $name = 'LANG_' . $requestedKey;
+        return defined($name) ? constant($name) : $default;
+    }
+}
 class insytedevices extends module
 {
 
@@ -28,6 +53,16 @@ class insytedevices extends module
         $this->checkInstalled();
         $this->getConfig();
         require(DIR_MODULES . $this->name . '/structure.inc.php');
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        return insytedevices_text($key, $default);
     }
 
     /**
@@ -260,7 +295,7 @@ class insytedevices extends module
                 $this->modbus->port = $port;
             }
         } catch (Exception $e) {
-            DebMes('Error connecting to '.$this->config['API_URL'].':'.$this->config['API_PORT'],'insyte');
+            DebMes(sprintf($this->t('INSYTEDEVICES_LOG_CONNECT_ERROR', 'Error connecting to %s:%s'), $this->config['API_URL'], $this->config['API_PORT']), 'insyte');
         }
         //dprint($this->modbus);
     }

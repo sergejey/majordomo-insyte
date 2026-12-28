@@ -35,7 +35,7 @@
   <td valign="top">
    <span title="[#VALUE_RAW#]">[#VALUE#]</span>
    [#if CANSET="1"#]
-   <a href="#" onclick="$('#p[#ID#]').show();return false;">SET</a>
+   <a href="#" onclick="$('#p[#ID#]').show();return false;"><#LANG_SET#></a>
    <span id="p[#ID#]" style="display:none">
     <input type="text" name="set[#ID#]">
    </span>
@@ -62,9 +62,9 @@
 <div class="form-group">
         <div class="col-lg-offset-3 col-lg-4">
  [#if ID!=""#]
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
  [#else ID#]
- <button type="submit" name="subm" value="Add" class="btn btn-primary"><#LANG_ADD#></button>
+ <button type="submit" name="subm" value="<#LANG_ADD#>" class="btn btn-primary"><#LANG_ADD#></button>
  [#endif ID#]
  <a href="?data_source=<#DATA_SOURCE#>" class="btn btn-default "><#LANG_CANCEL#></a>
 <input type="hidden" name="id" value="<#ID#>">
